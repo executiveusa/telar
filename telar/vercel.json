@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "buildCommand": "echo TELAR",
+  "installCommand": "echo no-dependencies"
+}
