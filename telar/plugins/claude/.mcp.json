@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "awwwards": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "awwwards-mcp@1.22.1"
+      ],
+      "env": {
+        "AWWWARDS_MCP_PROFILE": "core"
+      }
+    }
+  }
+}
