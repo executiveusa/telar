@@ -1,0 +1,11 @@
+{
+  "name": "telar",
+  "description": "Spanish-first creative workflows using the existing Open Design and OpenMotion engines",
+  "version": "0.1.0",
+  "author": {
+    "name": "Kupuri Media"
+  },
+  "homepage": "https://kupurimedia.com/",
+  "repository": "https://github.com/executiveusa/telar",
+  "license": "Apache-2.0"
+}
