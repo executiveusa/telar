@@ -7,19 +7,13 @@ const engine=resolve(root,'vendor/open-design');
 const revision='10f3f96e7d3cadcadd25b2b2f3a188c96877be0e';
 if(!existsSync(resolve(engine,'package.json')))throw Error('Inicializa primero los submódulos de TELAR.');
 if(execFileSync('git',['-C',engine,'rev-parse','HEAD'],{encoding:'utf8'}).trim()!==revision)throw Error('Revisión del motor no verificada; no se aplicaron cambios.');
+const localeScript="(function(){try{var k='open-design:locale',s='open-design:locale-source';if(localStorage.getItem(s)!=='manual'||!localStorage.getItem(k)){localStorage.setItem(k,'es-ES');localStorage.setItem(s,'manual')}}catch(e){}})();";
 const patches=[
 ['apps/web/app/layout.tsx',"title: 'OpenDesign'","title: 'TELAR — Teje ideas. Crea universos.'"],
-['apps/web/app/layout.tsx',"<html lang='en'","<html lang='es-MX'"],
-['apps/web/src/i18n/index.tsx',"if (typeof window === 'undefined') return 'en';","if (typeof window === 'undefined') return 'es-ES';"],
-['apps/web/src/i18n/index.tsx',`  const hostOsLocale = readDesktopHostOsLocale();
-  if (hostOsLocale) {
-    const fromHost = resolveSystemLocale([hostOsLocale]);
-    if (fromHost) return fromHost;
-  }
-  const detected = resolveSystemLocale(
-    navigator.languages?.length ? navigator.languages : [navigator.language],
-  );
-  return detected ?? 'en';`, "  return 'es-ES'; // TELAR: default Spanish; explicit user selection still wins."],
+['apps/web/app/layout.tsx',"<html lang='en'","<html lang='es-ES'"],
+['apps/web/app/layout.tsx',"<script dangerouslySetInnerHTML={{ __html: themeInitScript }} />","<script dangerouslySetInnerHTML={{ __html: "+JSON.stringify(localeScript)+" }} />\n        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />"],
+['apps/web/src/i18n/locales/es-ES.ts',"'app.brand': 'OpenDesign'","'app.brand': 'TELAR'"],
+['apps/web/src/i18n/locales/es-ES.ts',"'settings.welcomeTitle': 'Te damos la bienvenida a OpenDesign'","'settings.welcomeTitle': 'Te damos la bienvenida a TELAR'"],
 ];
 const changes=new Map();
 for(const [file,from,to] of patches){const p=resolve(engine,file);let content=changes.get(p)??readFileSync(p,'utf8');if(content.includes(to))continue;if(content.split(from).length!==2)throw Error('Ancla de parche no coincide: '+file);changes.set(p,content.replace(from,to));}
