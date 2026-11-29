@@ -1,0 +1,66 @@
+{
+  "duration": 30,
+  "sourceRevision": "10f3f96e7d3cadcadd25b2b2f3a188c96877be0e",
+  "sourceBase": "https://raw.githubusercontent.com/nexu-io/open-design/10f3f96e7d3cadcadd25b2b2f3a188c96877be0e/docs/screenshots/product-tour/",
+  "scenes": [
+    {
+      "asset": "home-workspace-2026-09-30-220844.png",
+      "title": "De una idea",
+      "subtitle": "Escribe tu brief",
+      "start": 0,
+      "duration": 4
+    },
+    {
+      "asset": "studio-prototype-2026.webp",
+      "title": "Diseño web",
+      "subtitle": "Prototipos editables",
+      "start": 4,
+      "duration": 5
+    },
+    {
+      "asset": "design-systems-stripe-2026-09-30-220910.png",
+      "title": "Identidad visual",
+      "subtitle": "Sistemas de diseño",
+      "start": 9,
+      "duration": 4
+    },
+    {
+      "asset": "studio-image-2026.webp",
+      "title": "Imagen",
+      "subtitle": "Exploración visual",
+      "start": 13,
+      "duration": 4
+    },
+    {
+      "asset": "studio-slides-2026.png",
+      "title": "Presentaciones",
+      "subtitle": "Historias visuales",
+      "start": 17,
+      "duration": 4
+    },
+    {
+      "asset": "studio-hyperframes-poster-2026.png",
+      "title": "Motion",
+      "subtitle": "Animación y video",
+      "start": 21,
+      "duration": 6
+    },
+    {
+      "asset": "all-projects-2026-09-30-220900.webp",
+      "title": "telar.",
+      "subtitle": "Teje ideas. Crea universos.",
+      "start": 27,
+      "duration": 3
+    }
+  ],
+  "formats": [
+    {
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "width": 1080,
+      "height": 1920
+    }
+  ]
+}
