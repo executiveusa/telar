@@ -39,23 +39,6 @@ export const VideoElement: React.FC<VideoElementProps> = ({
     const [isHovered, setIsHovered] = useState(false) // 跟踪鼠标悬停状态
     const videoRef = useRef<HTMLVideoElement>(null)
 
-    // For canvas preview mode
-    if (isPreview) {
-        return (
-            <VideoPreview
-                src={src}
-                poster={poster}
-                className={className}
-                width={width}
-                height={height}
-                onClick={() => {
-                    onClick?.()
-                    setShowFullPlayer(true)
-                }}
-            />
-        )
-    }
-
     // 处理鼠标悬停事件
     const handleMouseEnter = () => {
         setIsHovered(true)
@@ -66,7 +49,7 @@ export const VideoElement: React.FC<VideoElementProps> = ({
         }
     }
 
-    // 处理鼠标移出事件
+    // 处理鼠标离开事件
     const handleMouseLeave = () => {
         setIsHovered(false)
         const video = videoRef.current
@@ -125,6 +108,23 @@ export const VideoElement: React.FC<VideoElementProps> = ({
             video.removeEventListener('timeupdate', handleTimeUpdate)
         }
     }, [isHovered, onEnded, onTimeUpdate])
+
+    // For canvas preview mode
+    if (isPreview) {
+        return (
+            <VideoPreview
+                src={src}
+                poster={poster}
+                className={className}
+                width={width}
+                height={height}
+                onClick={() => {
+                    onClick?.()
+                    setShowFullPlayer(true)
+                }}
+            />
+        )
+    }
 
     // Full video player
     return (

@@ -49,7 +49,7 @@ const ModelSelector: React.FC = () => {
     const tool = allTools.find((m) => m.provider + ':' + m.id === modelKey)
     // single select mode
     if (singleMode) {
-      tool && setSelectedTools([tool])
+      if (tool) setSelectedTools([tool])
       // Close dropdown after selection in single mode
       setDropdownOpen(false)
       return
