@@ -22,7 +22,7 @@ const CanvasViewMenu = () => {
     excalidrawAPI?.updateScene({
       appState: {
         zoom: {
-          // @ts-ignore
+          // @ts-expect-error excalidraw NormalizedZoomValue brand
           value: zoom / 100,
         },
       },

@@ -180,7 +180,7 @@ async function readPNGHeaderAndMetadata(filePath: string): Promise<Uint8Array> {
   let totalBuffer = new Uint8Array(0)
   let offset = 0
   const chunkSize = 8192 // 每次读取8KB
-  let maxReadSize = 512 * 1024 // 最大读取512KB，避免无限读取
+  const maxReadSize = 512 * 1024 // 最大读取512KB，避免无限读取
 
   try {
     while (offset < maxReadSize) {

@@ -14,7 +14,9 @@ export default function WritePlanToolCall({ args }: { args: string }) {
 
   try {
     parsedArgs = JSON.parse(args)
-  } catch (error) {}
+  } catch {
+    // ignore incomplete JSON while streaming
+  }
 
   return (
     <div className="bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800 rounded-md shadow-sm overflow-hidden">

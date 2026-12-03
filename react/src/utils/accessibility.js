@@ -56,12 +56,13 @@ export function useAnnounce() {
 
 // Component: Accessible skip link
 export function SkipLink({ href = '#main' }) {
-  return (
-    <a
-      href={href}
-      className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:bg-accent focus:text-white focus:p-2 focus:z-50"
-    >
-      Skip to main content
-    </a>
+  return React.createElement(
+    'a',
+    {
+      href,
+      className:
+        'sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:bg-accent focus:text-white focus:p-2 focus:z-50',
+    },
+    'Skip to main content'
   );
 }
